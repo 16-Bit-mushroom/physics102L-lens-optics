@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments -- everyone builds their own, see WINDOWS_SETUP.md
+.venv/
+venv/
+env/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# LibreOffice / Word lock files left behind by an open document
+.~lock.*#
+~$*
+
+# Local scratch
+*.bak
+*.log

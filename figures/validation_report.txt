@@ -1,0 +1,82 @@
+----------------------------------------------------------------------------
+LENZ'S LAW SIMULATION -- PHYSICS VALIDATION REPORT
+----------------------------------------------------------------------------
+Model: mu = 0.5 A.m^2,  N = 200 turns,  R = 10.0 ohm,  a = 2.0 cm,  mass = 20 g
+mu0 = 1.256637e-06 T.m/A
+
+TEST 1  Faraday's law:  emf = -d(lambda)/dt
+        The flux-linkage time series produced by the integrator is
+        differentiated numerically (central differences) and compared
+        with the emf the model computes from eq. (3).
+        points compared     : 26178
+        mean relative error : 0.000005 %
+        max  relative error : 0.000025 %
+        RESULT              : PASS  (criterion < 0.1 %)
+
+TEST 2  Peak emf vs magnet velocity v  (theory: eq. 9)
+             value     simulated        theory     error    z_peak   peak/value
+             [m/s]          [mV]          [mV]       [%]      [cm]   [mV per 1]
+              0.25       33.7191       33.7191   -0.0001   -1.0008    134.87637
+              0.50       67.4382       67.4382   -0.0001   -1.0008    134.87637
+              1.00      134.8764      134.8764   -0.0001   -1.0008    134.87637
+              1.50      202.3146      202.3147   -0.0001   -1.0008    134.87637
+              2.00      269.7527      269.7529   -0.0001   -1.0008    134.87637
+              2.50      337.1909      337.1911   -0.0001   -1.0008    134.87637
+              3.00      404.6291      404.6293   -0.0001   -1.0008    134.87637
+        theoretical z_peak = a/2 = 1.000 cm
+        proportionality: ratio spread = 0.0000 %, fit R^2 = 1.00000000
+        RESULT              : PASS  (max error 0.0001 %, criterion < 0.5 %)
+
+TEST 2  Peak emf vs number of turns N  (theory: eq. 9)
+             value     simulated        theory     error    z_peak   peak/value
+           [turns]          [mV]          [mV]       [%]      [cm]   [mV per 1]
+             50.00       33.7191       33.7191   -0.0001   -1.0008      0.67438
+            100.00       67.4382       67.4382   -0.0001   -1.0008      0.67438
+            200.00      134.8764      134.8764   -0.0001   -1.0008      0.67438
+            400.00      269.7527      269.7529   -0.0001   -1.0008      0.67438
+            600.00      404.6291      404.6293   -0.0001   -1.0008      0.67438
+            800.00      539.5055      539.5058   -0.0001   -1.0008      0.67438
+        theoretical z_peak = a/2 = 1.000 cm
+        proportionality: ratio spread = 0.0000 %, fit R^2 = 1.00000000
+        RESULT              : PASS  (max error 0.0001 %, criterion < 0.5 %)
+
+TEST 3  Lenz's law sign behaviour
+        emf at z = -a/2     : -134.8764 mV
+        emf at z =  0       : +0.0000 mV  (must be 0)
+        emf at z = +a/2     : +134.8764 mV
+        emf reverses sign   : True
+        F opposes v > 0     : True
+        F opposes v < 0     : True
+        RESULT              : PASS
+
+TEST 4  Energy conservation (coasting magnet, magnetic braking)
+        model: mu = 1.0 A.m^2, N = 600, R = 2.0 ohm, mass = 20 g
+        initial speed       : 1.0000 m/s
+        final speed         : 0.5095 m/s
+        kinetic energy lost : 7.404355 mJ
+        electrical energy   : 7.404355 mJ
+        discrepancy         : 0.000000 %
+        fraction of KE lost : 74.04 %
+        RESULT              : PASS  (criterion < 0.1 %)
+
+TEST 5  Direction of the induced current (Lenz's law)
+        magnet     travel   phase                 I  top of coil coil  magnet  effect    flux                F
+                                               [mA]              face  face                               [mN]
+        N leading  L to R   approaching    -13.4876  out of page N     N       repels    increasing   -1.81917
+        N leading  L to R   receding        13.4876  into page   N     S       attracts  decreasing   -1.81917
+        N leading  R to L   approaching     13.4876  into page   N     N       repels    increasing    1.81917
+        N leading  R to L   receding       -13.4876  out of page N     S       attracts  decreasing    1.81917
+        S leading  L to R   approaching     13.4876  into page   S     S       repels    increasing   -1.81917
+        S leading  L to R   receding       -13.4876  out of page S     N       attracts  decreasing   -1.81917
+        S leading  R to L   approaching    -13.4876  out of page S     S       repels    increasing    1.81917
+        S leading  R to L   receding        13.4876  into page   S     N       attracts  decreasing    1.81917
+        Expected: approaching -> repels,  receding -> attracts,
+        and the force opposes the velocity in every row.
+        all rows as predicted        : True
+        flipping poles reverses I,
+        leaves F unchanged (F ~ mu^2) : True
+        RESULT              : PASS
+
+----------------------------------------------------------------------------
+OVERALL: ALL TESTS PASSED
+----------------------------------------------------------------------------

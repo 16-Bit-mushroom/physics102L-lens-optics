@@ -1,0 +1,12 @@
+# Physics 102L -- Lens Optics simulation
+#
+#   py -m venv .venv                     (Windows)
+#   python3 -m venv .venv                (Linux / macOS)
+#   python -m pip install -r requirements.txt
+#
+# Tkinter is NOT here and cannot be: it ships with Python itself, not from
+# PyPI.  On Windows and macOS it comes with the python.org installer; on
+# Linux it is a separate system package (see README.md).
+
+numpy>=1.24
+matplotlib>=3.7

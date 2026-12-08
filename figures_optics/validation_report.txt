@@ -1,0 +1,140 @@
+==========================================================================
+LENS OPTICS SIMULATION -- VALIDATION REPORT
+==========================================================================
+Thin lens under test : f = +12.00 cm (converging), aperture 4.00 cm
+Real glass under test: n = 1.520, R1 = +12.00 cm, R2 = -12.00 cm, t = 1.60 cm
+All distances in centimetres.
+
+1. RAY GEOMETRY VS THE THIN-LENS EQUATION
+   -----------------------------------------
+   result: PASS
+   Where the principal rays actually cross, against d_i and h_i
+   from 1/d_o + 1/d_i = 1/f.  Straight-line geometry vs algebra.
+
+      f      d_o     rays      d_i        h_i      miss (cm)
+    +12.00   36.00      3    18.0000    -1.0000     3.55e-15
+    +12.00   24.00      3    24.0000    -2.0000     0.00e+00
+    +12.00   18.00      3    36.0000    -4.0000     7.32e-15
+    +12.00   13.00      3   156.0000   -18.0000     5.73e-14
+    +12.00    6.00      3   -12.0000     4.0000     1.78e-15
+    +12.00    3.00      3    -4.0000     1.3333     1.33e-15
+    -12.00    6.00      3    -4.0000     1.3333     9.16e-16
+    -12.00   24.00      3    -8.0000     0.6667     8.95e-16
+    -18.00   40.00      3   -12.4138     0.9310     1.78e-15
+   worst miss: 5.729e-14 cm
+
+2. RAY FAN CONVERGENCE
+   ----------------------
+   result: PASS
+   41 rays per case, spread across the whole aperture, each bent
+   individually by u' = u - y/f.  All must hit the image point.
+
+      f      d_o     h_o    worst residual (cm)
+    +12.00   36.00    2.00           8.88e-16
+    +12.00   18.00    2.00           1.78e-15
+    +12.00    6.00    2.00           1.78e-15
+    -12.00   20.00    2.00           4.44e-16
+     -8.00    5.00    1.00           8.88e-16
+   worst residual: 1.776e-15 cm  (ideal thin lens: exact)
+
+3. ABCD RAY-TRANSFER MATRIX METHOD
+   ----------------------------------
+   result: PASS
+   Image plane from solving B = 0, magnification from the A
+   element, det M = 1.  The lens formula is never used.
+
+      f      d_o    d_i formula   d_i matrix     m formula    m matrix    det M
+    +12.00   36.00      18.00000     18.00000      -0.50000    -0.50000  1.00000
+    +12.00   18.00      36.00000     36.00000      -2.00000    -2.00000  1.00000
+    +12.00    6.00     -12.00000    -12.00000       2.00000     2.00000  1.00000
+    +12.00    3.00      -4.00000     -4.00000       1.33333     1.33333  1.00000
+    -12.00   24.00      -8.00000     -8.00000       0.33333     0.33333  1.00000
+    -12.00    6.00      -4.00000     -4.00000       0.66667     0.66667  1.00000
+    -18.00   40.00     -12.41379    -12.41379       0.31034     0.31034  1.00000
+   worst error: d_i 0.000e+00 cm, m 1.110e-16, det 2.220e-16
+
+4. NEWTON'S FORM  X_O * X_I = F^2
+   ---------------------------------
+   result: PASS
+   An identity the simulation never used to find d_i, checked
+   over 28 combinations of f and d_o.
+   worst relative error: 7.895e-16
+
+5. TEXTBOOK CASE TABLE
+   ----------------------
+   result: PASS
+   Every region of the converging lens plus the diverging lens,
+   against what the textbook states.
+
+      f      d_o        d_i       m    predicted                     expected          
+    +12.00   40.00     17.143  -0.429  real/inverted/reduced          real/inverted/reduced        ok
+    +12.00   24.00     24.000  -1.000  real/inverted/same size        real/inverted/same size      ok
+    +12.00   18.00     36.000  -2.000  real/inverted/enlarged         real/inverted/enlarged       ok
+    +12.00   13.00    156.000 -12.000  real/inverted/enlarged         real/inverted/enlarged       ok
+    +12.00   11.00   -132.000  12.000  virtual/upright/enlarged       virtual/upright/enlarged     ok
+    +12.00    6.00    -12.000   2.000  virtual/upright/enlarged       virtual/upright/enlarged     ok
+    -12.00    4.00     -3.000   0.750  virtual/upright/reduced        virtual/upright/reduced      ok
+    -12.00   12.00     -6.000   0.500  virtual/upright/reduced        virtual/upright/reduced      ok
+    -12.00   60.00    -10.000   0.167  virtual/upright/reduced        virtual/upright/reduced      ok
+   object exactly on F gives no image: ok
+
+6. CONJUGATE RECIPROCITY
+   ------------------------
+   result: PASS
+   Put the object where the image was; the image must land where
+   the object was.  Light runs the same way backwards.
+
+      f      d_o        d_i    object recovered   rel error
+    +12.00   14.00    84.0000            14.0000     0.00e+00
+    +12.00   18.00    36.0000            18.0000     0.00e+00
+    +12.00   30.00    20.0000            30.0000     0.00e+00
+    +12.00   80.00    14.1176            80.0000     1.78e-16
+    +25.00   30.00   150.0000            30.0000     0.00e+00
+    +25.00   80.00    36.3636            80.0000     1.78e-16
+   worst relative error: 1.776e-16
+
+7. REAL GLASS VS THE PARAXIAL FORMULA
+   -------------------------------------
+   result: PASS
+   Rays traced through two spherical surfaces with the full
+   vector form of Snell's law -- no paraxial approximation.
+
+   lensmaker f (thick t = 1.60 cm) :   11.80776 cm
+   lensmaker f (thin limit t = 0)  :   11.53846 cm
+   paraxial back focal distance    :   11.26916 cm
+   edge thickness at the rim       :    0.22742 cm  (must be > 0)
+
+     ray height   focus behind rear vertex   shortfall
+        0.200 cm             11.26406 cm      0.00510 cm
+        0.600 cm             11.22315 cm      0.04602 cm
+        1.000 cm             11.14055 cm      0.12861 cm
+        1.400 cm             11.01471 cm      0.25445 cm
+        1.800 cm             10.84312 cm      0.42604 cm
+        2.200 cm             10.62215 cm      0.64701 cm
+        2.600 cm             10.34667 cm      0.92249 cm
+        3.000 cm             10.00957 cm      1.25959 cm
+        3.400 cm              9.60081 cm      1.66835 cm
+        3.800 cm              9.10590 cm      2.16326 cm
+
+   A near-axis ray (h = 0.0100 cm) focuses at 11.26915 cm, which is
+   1.27e-05 cm from the paraxial prediction of eq. (7).  Exact
+   refraction therefore reproduces the lensmaker's equation in
+   the paraxial limit; the formula is that limit, not a rule of
+   its own.
+
+   shortfall vs h^2, paraxial window h <= 1.00 cm:
+        k = 0.128411 /cm, R^2 = 0.99998701
+   local log-log slope at the two smallest heights: 2.0016
+        (2 is the leading order of longitudinal spherical
+         aberration, so this is the exponent being measured,
+         not assumed)
+
+   Across the FULL aperture the same h^2 fit gives R^2 = 0.99596745,
+   and a straight-line fit only 0.82164714.  The h^2 law degrading at
+   the rim is the paraxial approximation running out, which is
+   expected at h/R = 0.33 and is not treated as a failure.
+   largest shortfall at the rim: 2.44945 cm
+
+==========================================================================
+OVERALL: ALL TESTS PASSED
+==========================================================================
